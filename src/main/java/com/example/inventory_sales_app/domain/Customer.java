@@ -32,7 +32,7 @@ public class Customer {
     @NotNull
     @Enumerated(EnumType.STRING)
     @Column(name = "customer_type", nullable = false, length = 20)
-    private CustomerType type;
+    private CustomerType customerType;
 
     @NotBlank
     @Column(name = "first_name", nullable = false, length = 100)
@@ -70,12 +70,12 @@ public class Customer {
         this.registerDate = registerDate;
     }
 
-    public CustomerType getType() {
-        return type;
+    public CustomerType getCustomerType() {
+        return customerType;
     }
 
-    public void setType(CustomerType type) {
-        this.type = type;
+    public void setCustomerType(CustomerType customerType) {
+        this.customerType = customerType;
     }
 
     public String getFirstName() {
