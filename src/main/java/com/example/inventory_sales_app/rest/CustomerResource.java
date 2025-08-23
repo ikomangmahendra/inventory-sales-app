@@ -38,7 +38,7 @@ public class CustomerResource {
         if (query == null || query.isEmpty()) {
             return customerRepository.findAll();
         } else {
-            return customerRepository.findByFirstNameOrLastNameIgnoreCase(query, query);
+            return customerRepository.findAllByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(query, query);
         }
     }
 
