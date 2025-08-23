@@ -8,7 +8,7 @@ DROP TABLE IF EXISTS public.customer;
 -- create sequence generator
 CREATE SEQUENCE IF NOT EXISTS public."sequence_generator"
     INCREMENT 50
-    START 1000
+    START 1000;
 
 
 CREATE TABLE IF NOT EXISTS public.customer
@@ -21,8 +21,10 @@ CREATE TABLE IF NOT EXISTS public.customer
     primary_email character varying(100) not null,
     primary_phone character varying(15),
     status character varying(20) not null,
-    CONSTRAINT customer_pkey PRIMARY KEY (id)
-);
+    CONSTRAINT customer_pkey PRIMARY KEY (id),
+    CONSTRAINT ux_customer_email UNIQUE (primary_email),
+    CONSTRAINT ux_customer_phone UNIQUE (primary_phone)
+    );
 
 INSERT INTO public.customer (id, register_date, customer_type, first_name, last_name, primary_email, primary_phone, status)
 VALUES

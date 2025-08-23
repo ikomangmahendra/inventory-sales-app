@@ -43,10 +43,10 @@ public class Customer {
 
     @NotBlank
     @Email
-    @Column(name = "primary_email", nullable = false, length = 100)
+    @Column(name = "primary_email", nullable = false, length = 100, unique = true)
     private String primaryEmail;
 
-    @Column(name = "primary_phone", length = 15)
+    @Column(name = "primary_phone", length = 15, unique = true)
     private String primaryPhone;
 
     @NotNull

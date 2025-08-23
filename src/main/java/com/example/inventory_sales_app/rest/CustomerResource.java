@@ -1,6 +1,7 @@
 package com.example.inventory_sales_app.rest;
 
 import com.example.inventory_sales_app.domain.Customer;
+import com.example.inventory_sales_app.errors.BadRequestException;
 import com.example.inventory_sales_app.repository.CustomerRepository;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -44,6 +45,10 @@ public class CustomerResource {
 
     @PostMapping
     public Customer createCustomer(@Valid @RequestBody Customer customer) {
+        if (customerRepository.findOneByPrimaryEmailIgnoreCase(customer.getPrimaryEmail()).isPresent()) {
+            throw new BadRequestException("Email already exists");
+        }
+
         return customerRepository.save(customer);
     }
 
